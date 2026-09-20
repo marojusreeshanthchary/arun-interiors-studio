@@ -1,0 +1,2 @@
+import { createFileRoute } from "@tanstack/react-router"; import { AdminDashboard } from "@/components/tools";
+export const Route=createFileRoute("/admin")({head:()=>({meta:[{title:"Studio Admin — The Arun Interiors"},{name:"description",content:"Private studio operations dashboard."},{name:"robots",content:"noindex,nofollow"},{property:"og:title",content:"Studio Admin"},{property:"og:description",content:"Private studio operations dashboard."},{property:"og:type",content:"website"},{name:"twitter:card",content:"summary"}]}),component:AdminDashboard});
