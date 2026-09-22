@@ -14,13 +14,16 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AiAssistantRouteImport } from './routes/ai-assistant'
 import { Route as AiInteriorDesignerRouteImport } from './routes/ai-interior-designer'
+import { Route as AiStudioRouteImport } from './routes/ai-studio'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as BookConsultationRouteImport } from './routes/book-consultation'
 import { Route as BudgetEstimatorRouteImport } from './routes/budget-estimator'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FaqRouteImport } from './routes/faq'
+import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as ReviewsRouteImport } from './routes/reviews'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TestimonialsRouteImport } from './routes/testimonials'
@@ -53,6 +56,11 @@ const AiInteriorDesignerRoute = AiInteriorDesignerRouteImport.update({
   path: '/ai-interior-designer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AiStudioRoute = AiStudioRouteImport.update({
+  id: '/ai-studio',
+  path: '/ai-studio',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogRoute = BlogRouteImport.update({
   id: '/blog',
   path: '/blog',
@@ -78,6 +86,11 @@ const FaqRoute = FaqRouteImport.update({
   path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
@@ -86,6 +99,11 @@ const PrivacyRoute = PrivacyRouteImport.update({
 const ProjectsRoute = ProjectsRouteImport.update({
   id: '/projects',
   path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReviewsRoute = ReviewsRouteImport.update({
+  id: '/reviews',
+  path: '/reviews',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ServicesRoute = ServicesRouteImport.update({
@@ -125,13 +143,16 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/ai-assistant': typeof AiAssistantRoute
   '/ai-interior-designer': typeof AiInteriorDesignerRoute
+  '/ai-studio': typeof AiStudioRoute
   '/blog': typeof BlogRouteWithChildren
   '/book-consultation': typeof BookConsultationRoute
   '/budget-estimator': typeof BudgetEstimatorRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/gallery': typeof GalleryRoute
   '/privacy': typeof PrivacyRoute
   '/projects': typeof ProjectsRouteWithChildren
+  '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRouteWithChildren
   '/terms': typeof TermsRoute
   '/testimonials': typeof TestimonialsRoute
@@ -145,13 +166,16 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/ai-assistant': typeof AiAssistantRoute
   '/ai-interior-designer': typeof AiInteriorDesignerRoute
+  '/ai-studio': typeof AiStudioRoute
   '/blog': typeof BlogRouteWithChildren
   '/book-consultation': typeof BookConsultationRoute
   '/budget-estimator': typeof BudgetEstimatorRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/gallery': typeof GalleryRoute
   '/privacy': typeof PrivacyRoute
   '/projects': typeof ProjectsRouteWithChildren
+  '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRouteWithChildren
   '/terms': typeof TermsRoute
   '/testimonials': typeof TestimonialsRoute
@@ -166,13 +190,16 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/ai-assistant': typeof AiAssistantRoute
   '/ai-interior-designer': typeof AiInteriorDesignerRoute
+  '/ai-studio': typeof AiStudioRoute
   '/blog': typeof BlogRouteWithChildren
   '/book-consultation': typeof BookConsultationRoute
   '/budget-estimator': typeof BudgetEstimatorRoute
   '/contact': typeof ContactRoute
   '/faq': typeof FaqRoute
+  '/gallery': typeof GalleryRoute
   '/privacy': typeof PrivacyRoute
   '/projects': typeof ProjectsRouteWithChildren
+  '/reviews': typeof ReviewsRoute
   '/services': typeof ServicesRouteWithChildren
   '/terms': typeof TermsRoute
   '/testimonials': typeof TestimonialsRoute
@@ -188,13 +215,16 @@ export interface FileRouteTypes {
     | '/admin'
     | '/ai-assistant'
     | '/ai-interior-designer'
+    | '/ai-studio'
     | '/blog'
     | '/book-consultation'
     | '/budget-estimator'
     | '/contact'
     | '/faq'
+    | '/gallery'
     | '/privacy'
     | '/projects'
+    | '/reviews'
     | '/services'
     | '/terms'
     | '/testimonials'
@@ -208,13 +238,16 @@ export interface FileRouteTypes {
     | '/admin'
     | '/ai-assistant'
     | '/ai-interior-designer'
+    | '/ai-studio'
     | '/blog'
     | '/book-consultation'
     | '/budget-estimator'
     | '/contact'
     | '/faq'
+    | '/gallery'
     | '/privacy'
     | '/projects'
+    | '/reviews'
     | '/services'
     | '/terms'
     | '/testimonials'
@@ -228,13 +261,16 @@ export interface FileRouteTypes {
     | '/admin'
     | '/ai-assistant'
     | '/ai-interior-designer'
+    | '/ai-studio'
     | '/blog'
     | '/book-consultation'
     | '/budget-estimator'
     | '/contact'
     | '/faq'
+    | '/gallery'
     | '/privacy'
     | '/projects'
+    | '/reviews'
     | '/services'
     | '/terms'
     | '/testimonials'
@@ -249,13 +285,16 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   AiAssistantRoute: typeof AiAssistantRoute
   AiInteriorDesignerRoute: typeof AiInteriorDesignerRoute
+  AiStudioRoute: typeof AiStudioRoute
   BlogRoute: typeof BlogRouteWithChildren
   BookConsultationRoute: typeof BookConsultationRoute
   BudgetEstimatorRoute: typeof BudgetEstimatorRoute
   ContactRoute: typeof ContactRoute
   FaqRoute: typeof FaqRoute
+  GalleryRoute: typeof GalleryRoute
   PrivacyRoute: typeof PrivacyRoute
   ProjectsRoute: typeof ProjectsRouteWithChildren
+  ReviewsRoute: typeof ReviewsRoute
   ServicesRoute: typeof ServicesRouteWithChildren
   TermsRoute: typeof TermsRoute
   TestimonialsRoute: typeof TestimonialsRoute
@@ -298,6 +337,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AiInteriorDesignerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ai-studio': {
+      id: '/ai-studio'
+      path: '/ai-studio'
+      fullPath: '/ai-studio'
+      preLoaderRoute: typeof AiStudioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog': {
       id: '/blog'
       path: '/blog'
@@ -333,6 +379,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
@@ -345,6 +398,13 @@ declare module '@tanstack/react-router' {
       path: '/projects'
       fullPath: '/projects'
       preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reviews': {
+      id: '/reviews'
+      path: '/reviews'
+      fullPath: '/reviews'
+      preLoaderRoute: typeof ReviewsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services': {
@@ -432,13 +492,16 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   AiAssistantRoute: AiAssistantRoute,
   AiInteriorDesignerRoute: AiInteriorDesignerRoute,
+  AiStudioRoute: AiStudioRoute,
   BlogRoute: BlogRouteWithChildren,
   BookConsultationRoute: BookConsultationRoute,
   BudgetEstimatorRoute: BudgetEstimatorRoute,
   ContactRoute: ContactRoute,
   FaqRoute: FaqRoute,
+  GalleryRoute: GalleryRoute,
   PrivacyRoute: PrivacyRoute,
   ProjectsRoute: ProjectsRouteWithChildren,
+  ReviewsRoute: ReviewsRoute,
   ServicesRoute: ServicesRouteWithChildren,
   TermsRoute: TermsRoute,
   TestimonialsRoute: TestimonialsRoute,
