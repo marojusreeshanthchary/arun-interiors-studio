@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect width="1024" height="1024" fill="#FFFFFF" />
+
+  <!-- Gold Architectural Hourglass & Chair Emblem -->
+  <g fill="#B58429">
+    <!-- Top horizontal bar -->
+    <polygon points="385,118 618,118 597,136 406,136" />
+
+    <!-- Main diagonal (top-left to bottom-right) -->
+    <polygon points="385,118 406,136 647,626 625,608" />
+
+    <!-- Bottom horizontal bar -->
+    <polygon points="371,608 625,608 647,626 350,626" />
+
+    <!-- Upper-right diagonal arm with horizontal flat cut -->
+    <polygon points="618,118 597,136 516,286 535,286" />
+
+    <!-- Lower-left diagonal arm with vertical flat cut -->
+    <polygon points="350,626 371,608 474,414 474,376" />
+
+    <!-- Center vertical pendant rod -->
+    <rect x="492" y="130" width="16" height="312" />
+
+    <!-- Pendant triangle shade -->
+    <polygon points="492,435 508,435 522,476 478,476" />
+
+    <!-- Minimalist chair on bottom bar -->
+    <!-- Backrest & back leg -->
+    <rect x="475" y="516" width="15" height="94" />
+    <!-- Seat -->
+    <rect x="475" y="560" width="54" height="14" />
+    <!-- Front leg -->
+    <rect x="514" y="560" width="15" height="50" />
+  </g>
+
+  <!-- Main Brand Title: ARUN INTERIORS -->
+  <text
+    x="512"
+    y="762"
+    text-anchor="middle"
+    fill="#1D1D1B"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+    font-size="112"
+    letter-spacing="4"
+  >
+    <tspan font-weight="700">ARUN</tspan>
+    <tspan font-weight="300"> INTERIORS</tspan>
+  </text>
+
+  <!-- Subtitle with flanking gold lines -->
+  <line x1="56" y1="816" x2="150" y2="816" stroke="#B58429" stroke-width="4" />
+  <text
+    x="512"
+    y="825"
+    text-anchor="middle"
+    fill="#222222"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+    font-size="25"
+    font-weight="400"
+    letter-spacing="6.5"
+  >
+    INTERIOR DESIGNING AND EXECUTION
+  </text>
+  <line x1="870" y1="816" x2="966" y2="816" stroke="#B58429" stroke-width="4" />
+
+  <!-- Bottom Tagline -->
+  <text
+    x="512"
+    y="886"
+    text-anchor="middle"
+    fill="#333333"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+    font-size="21"
+    font-weight="300"
+    letter-spacing="9.5"
+  >
+    WE MAKE YOUR HOUSE INTO A DREAM HOME
+  </text>
+</svg>

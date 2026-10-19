@@ -1,0 +1,543 @@
+{
+  "entities": {
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global site configuration, business contact details, social links, about content, and section visibility toggles.",
+      "type": "object",
+      "properties": {
+        "brand": { "type": "string", "maxLength": 100, "description": "Business name" },
+        "tagline": { "type": "string", "maxLength": 200, "description": "Primary brand tagline" },
+        "description": { "type": "string", "maxLength": 500, "description": "Business summary" },
+        "experienceYears": { "type": "number", "description": "Years of industry experience" },
+        "email": { "type": "string", "maxLength": 150, "description": "Official contact email" },
+        "phonePrimary": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Primary phone number"
+        },
+        "phoneSecondary": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Secondary phone number"
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "WhatsApp number for enquiries"
+        },
+        "address": { "type": "string", "maxLength": 300, "description": "Studio physical address" },
+        "website": { "type": "string", "maxLength": 200, "description": "Official website URL" },
+        "instagramUrl": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Instagram profile link"
+        },
+        "facebookUrl": { "type": "string", "maxLength": 300, "description": "Facebook page link" },
+        "heroTitle": { "type": "string", "maxLength": 200, "description": "Homepage hero heading" },
+        "heroSubtitle": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Homepage hero supporting text"
+        },
+        "heroImage": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Homepage hero image URL"
+        },
+        "aboutStory": {
+          "type": "string",
+          "maxLength": 3000,
+          "description": "About page main company narrative"
+        },
+        "chairpersonName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Chairperson name"
+        },
+        "chairpersonRole": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Chairperson title"
+        },
+        "chairpersonBio": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Chairperson background"
+        },
+        "ceoName": { "type": "string", "maxLength": 120, "description": "CEO name" },
+        "ceoRole": { "type": "string", "maxLength": 120, "description": "CEO title" },
+        "ceoBio": { "type": "string", "maxLength": 1000, "description": "CEO background" },
+        "showPricingSection": {
+          "type": "boolean",
+          "description": "Whether indicative pricing table is displayed publicly"
+        },
+        "showTestimonialsSection": {
+          "type": "boolean",
+          "description": "Whether verified testimonials section is displayed publicly"
+        },
+        "showClientNames": {
+          "type": "boolean",
+          "description": "Whether private client names on projects are displayed publicly"
+        },
+        "showProjectCosts": {
+          "type": "boolean",
+          "description": "Whether historical portfolio project costs are displayed publicly"
+        },
+        "published": { "type": "boolean", "description": "Public visibility flag" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp"
+        }
+      },
+      "required": [
+        "brand",
+        "tagline",
+        "description",
+        "experienceYears",
+        "email",
+        "phonePrimary",
+        "phoneSecondary",
+        "whatsappNumber",
+        "address",
+        "website",
+        "instagramUrl",
+        "facebookUrl",
+        "heroTitle",
+        "heroSubtitle",
+        "heroImage",
+        "aboutStory",
+        "chairpersonName",
+        "chairpersonRole",
+        "chairpersonBio",
+        "ceoName",
+        "ceoRole",
+        "ceoBio",
+        "showPricingSection",
+        "showTestimonialsSection",
+        "showClientNames",
+        "showProjectCosts",
+        "published",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ServiceItem": {
+      "title": "ServiceItem",
+      "description": "Interior design and execution service offering.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "maxLength": 120,
+          "pattern": "^[a-z0-9\\-]+$",
+          "description": "URL-friendly slug"
+        },
+        "title": { "type": "string", "maxLength": 150, "description": "Service title" },
+        "shortDescription": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Concise card summary"
+        },
+        "fullDescription": {
+          "type": "string",
+          "maxLength": 3000,
+          "description": "Detailed service explanation"
+        },
+        "mainImage": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Primary image path or URL"
+        },
+        "galleryImages": { "type": "array", "description": "Up to 10 gallery image URLs" },
+        "displayOrder": { "type": "number", "description": "Sort order index" },
+        "ctaText": { "type": "string", "maxLength": 80, "description": "Call to action label" },
+        "published": { "type": "boolean", "description": "Whether published on public website" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp"
+        }
+      },
+      "required": [
+        "slug",
+        "title",
+        "shortDescription",
+        "fullDescription",
+        "mainImage",
+        "galleryImages",
+        "displayOrder",
+        "ctaText",
+        "published",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProjectItem": {
+      "title": "ProjectItem",
+      "description": "Documented residential or commercial interior project.",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "maxLength": 120,
+          "pattern": "^[a-z0-9\\-]+$",
+          "description": "URL slug"
+        },
+        "projectNumber": {
+          "type": "string",
+          "maxLength": 20,
+          "description": "Portfolio project number"
+        },
+        "title": { "type": "string", "maxLength": 160, "description": "Public project title" },
+        "publicName": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Public property reference"
+        },
+        "clientName": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Client name from portfolio"
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Area or neighborhood in Hyderabad"
+        },
+        "propertyType": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "2 BHK flat, Independent house, Commercial, etc."
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Primary gallery category"
+        },
+        "summary": { "type": "string", "maxLength": 600, "description": "Overview summary" },
+        "scopeItems": { "type": "array", "description": "List of scope items (max 15)" },
+        "detailItems": { "type": "array", "description": "List of execution details (max 15)" },
+        "historicalCost": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Historical portfolio cost"
+        },
+        "completionYear": {
+          "type": "string",
+          "maxLength": 20,
+          "description": "Completion year if known"
+        },
+        "coverImage": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Main cover photograph URL"
+        },
+        "galleryImages": { "type": "array", "description": "Project photographs (max 20)" },
+        "featured": { "type": "boolean", "description": "Whether featured on Homepage" },
+        "displayOrder": { "type": "number", "description": "Display order" },
+        "published": { "type": "boolean", "description": "Public visibility" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp"
+        },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update timestamp" }
+      },
+      "required": [
+        "slug",
+        "projectNumber",
+        "title",
+        "publicName",
+        "clientName",
+        "location",
+        "propertyType",
+        "category",
+        "summary",
+        "scopeItems",
+        "detailItems",
+        "historicalCost",
+        "completionYear",
+        "coverImage",
+        "galleryImages",
+        "featured",
+        "displayOrder",
+        "published",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GalleryImage": {
+      "title": "GalleryImage",
+      "description": "Individual photograph in the public Gallery and Media showcase.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 200, "description": "Photograph title" },
+        "caption": { "type": "string", "maxLength": 500, "description": "Detailed caption" },
+        "altText": { "type": "string", "maxLength": 250, "description": "Accessible alt text" },
+        "src": {
+          "type": "string",
+          "maxLength": 150000,
+          "description": "Image path or data/storage URL"
+        },
+        "category": { "type": "string", "maxLength": 100, "description": "Gallery category" },
+        "projectSlug": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Associated project slug"
+        },
+        "projectNumber": {
+          "type": "string",
+          "maxLength": 20,
+          "description": "Associated project number"
+        },
+        "projectTitle": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Associated project title"
+        },
+        "location": { "type": "string", "maxLength": 160, "description": "Project location" },
+        "pageNumber": { "type": "number", "description": "Portfolio page reference" },
+        "featured": { "type": "boolean", "description": "Featured on homepage preview" },
+        "displayOrder": { "type": "number", "description": "Ordering index" },
+        "published": { "type": "boolean", "description": "Public visibility" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp"
+        },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update timestamp" }
+      },
+      "required": [
+        "title",
+        "caption",
+        "altText",
+        "src",
+        "category",
+        "projectSlug",
+        "projectNumber",
+        "projectTitle",
+        "location",
+        "pageNumber",
+        "featured",
+        "displayOrder",
+        "published",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PricingPackage": {
+      "title": "PricingPackage",
+      "description": "Indicative starting budget tier by property type.",
+      "type": "object",
+      "properties": {
+        "propertyType": { "type": "string", "maxLength": 150, "description": "Property category" },
+        "startingBudget": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Indicative budget range"
+        },
+        "description": { "type": "string", "maxLength": 500, "description": "Scope notes" },
+        "displayOrder": { "type": "number", "description": "Sort order" },
+        "published": { "type": "boolean", "description": "Public visibility" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp"
+        },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update timestamp" }
+      },
+      "required": [
+        "propertyType",
+        "startingBudget",
+        "description",
+        "displayOrder",
+        "published",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TestimonialItem": {
+      "title": "TestimonialItem",
+      "description": "Verified customer testimonial (hidden until approved content is published).",
+      "type": "object",
+      "properties": {
+        "clientName": { "type": "string", "maxLength": 120, "description": "Customer full name" },
+        "propertyDetails": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Project type and location"
+        },
+        "quote": { "type": "string", "maxLength": 1500, "description": "Verified customer quote" },
+        "displayOrder": { "type": "number", "description": "Display order" },
+        "published": { "type": "boolean", "description": "Whether approved for public display" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp"
+        },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Update timestamp" }
+      },
+      "required": [
+        "clientName",
+        "propertyDetails",
+        "quote",
+        "displayOrder",
+        "published",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EnquiryRecord": {
+      "title": "EnquiryRecord",
+      "description": "Customer consultation and project enquiry submitted from the public website.",
+      "type": "object",
+      "properties": {
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Customer full name"
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 30,
+          "description": "Customer phone number"
+        },
+        "email": { "type": "string", "maxLength": 150, "description": "Optional customer email" },
+        "propertyType": { "type": "string", "maxLength": 100, "description": "Property type" },
+        "requiredServices": { "type": "array", "description": "Selected services (max 16)" },
+        "approxBudget": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Approximate budget range"
+        },
+        "projectLocation": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Project location in Hyderabad"
+        },
+        "preferredContactMethod": {
+          "type": "string",
+          "enum": ["Phone Call", "WhatsApp", "Email"],
+          "description": "Preferred contact channel"
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Project notes and requirements"
+        },
+        "consentAccepted": { "type": "boolean", "description": "Consent to be contacted" },
+        "status": {
+          "type": "string",
+          "enum": ["New", "Contacted", "Site Visit", "Quotation", "Negotiation", "Won", "Lost"],
+          "description": "Enquiry pipeline status"
+        },
+        "followUpDate": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Scheduled follow-up date"
+        },
+        "internalNotes": {
+          "type": "string",
+          "maxLength": 4000,
+          "description": "Private administrator notes"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Submission timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last status/note update timestamp"
+        }
+      },
+      "required": [
+        "fullName",
+        "phone",
+        "email",
+        "propertyType",
+        "requiredServices",
+        "approxBudget",
+        "projectLocation",
+        "preferredContactMethod",
+        "message",
+        "consentAccepted",
+        "status",
+        "followUpDate",
+        "internalNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminProfile": {
+      "title": "AdminProfile",
+      "description": "Authorized studio administrator profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "description": "Firebase Auth UID" },
+        "email": { "type": "string", "maxLength": 150, "description": "Admin email address" },
+        "displayName": { "type": "string", "maxLength": 120, "description": "Admin display name" },
+        "role": { "type": "string", "enum": ["admin"], "description": "Admin role" },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Registration timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp"
+        }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/site_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Singleton site settings and content document."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceItem" },
+      "description": "Interior design services catalog."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ProjectItem" },
+      "description": "Portfolio project records."
+    },
+    "/gallery_images/{imageId}": {
+      "schema": { "$ref": "#/entities/GalleryImage" },
+      "description": "Gallery and media library items."
+    },
+    "/pricing_packages/{packageId}": {
+      "schema": { "$ref": "#/entities/PricingPackage" },
+      "description": "Indicative starting budget packages."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/TestimonialItem" },
+      "description": "Verified customer testimonials."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/EnquiryRecord" },
+      "description": "Customer consultation enquiries and pipeline status."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminProfile" },
+      "description": "Authorized administrator registry."
+    }
+  }
+}

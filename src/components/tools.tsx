@@ -1,19 +1,788 @@
-import { useState } from "react";
-import { ArrowRight, Check, ImagePlus, Send, Sparkles } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { PageHero, SectionTitle } from "@/components/site";
+import { useState, type FormEvent } from "react";
+import { Link } from "@tanstack/react-router";
+import {
+  ArrowRight,
+  Calculator,
+  Calendar,
+  CheckCircle2,
+  Compass,
+  MessageSquare,
+  Phone,
+  Sparkles,
+} from "lucide-react";
+import { useCMS } from "@/lib/cms-store";
+import { buildWhatsAppUrl } from "@/lib/site-data";
+import { PageHero } from "@/components/site";
 
-const field = "w-full border border-input bg-background px-4 py-3 text-sm outline-hidden focus:border-accent";
+export function Consultation() {
+  const { siteSettings, services, projects, submitPublicEnquiry } = useCMS();
+  const publishedServices = services.filter((s) => s.published);
+  const publishedProjects = projects.filter((p) => p.published);
 
-export function Visualizer() { const [step,setStep]=useState(1); return <main><PageHero eyebrow="AI Room Visualizer" title="Visualise your room’s next chapter." text="Build an early concept brief to explore with the Arun Interiors team."/><section className="section"><div className="mx-auto max-w-4xl px-5"><div className="mb-8 border border-accent bg-secondary p-4 text-sm font-semibold">AI-generated concept — for visualization only.</div><div className="mb-10 flex gap-2">{[1,2,3,4].map(n=><div key={n} className={`h-1 grow ${n<=step?"bg-accent":"bg-border"}`}/>)}</div>{step===1&&<Step title="Upload your room"><label className="flex min-h-64 cursor-pointer flex-col items-center justify-center border border-dashed border-accent bg-secondary text-center"><ImagePlus className="size-8"/><span className="mt-4 font-medium">Choose a clear room photo</span><span className="mt-2 text-xs text-muted-foreground">JPG or PNG · up to 10 MB</span><input type="file" accept="image/*" className="sr-only"/></label></Step>}{step===2&&<Step title="Tell us about the space"><div className="grid gap-4 md:grid-cols-2"><Select label="Room type" options={["Living room","Kitchen","Bedroom","Bathroom","Office"]}/><Select label="Style" options={["Modern with traditional touch","Modern Indian","Minimalist","Scandinavian","Contemporary"]}/><Select label="Budget tier" options={["Essential","Standard","Premium","Luxury"]}/><Select label="Palette" options={["Warm neutrals","Earthy","Light & airy","Rich & moody"]}/></div></Step>}{step===3&&<Step title="Add your priorities"><textarea className={`${field} min-h-40`} placeholder="Storage needs, colours to keep, furniture to retain, family requirements…"/></Step>}{step===4&&<Step title="Your concept brief is ready"><div className="border border-border bg-secondary p-10 text-center"><Sparkles className="mx-auto size-9 text-accent"/><h3 className="mt-4 font-display text-3xl">Ready to generate</h3><p className="mt-3 text-sm text-muted-foreground">AI-generated concept — for visualization only. Concept generation will become available when the AI service is connected.</p></div></Step>}<div className="mt-8 flex justify-between gap-3"><Button variant="outline" disabled={step===1} onClick={()=>setStep(s=>s-1)}>Back</Button><Button onClick={()=>setStep(s=>Math.min(4,s+1))}>{step===4?"Save brief":"Continue"}<ArrowRight/></Button></div><p className="mt-6 text-xs leading-5 text-muted-foreground">AI concepts are exploratory, are not completed Arun Interiors projects, and may not reflect exact dimensions, materials or execution feasibility. A professional site assessment is recommended.</p></div></section></main> }
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [location, setLocation] = useState("Hyderabad");
+  const [propertyType, setPropertyType] = useState("2 BHK Flat");
+  const [serviceRequired, setServiceRequired] = useState("Complete Home Interiors");
+  const [budgetRange, setBudgetRange] = useState("₹7–7.5 lakh (2 BHK Range)");
+  const [preferredContactMethod, setPreferredContactMethod] = useState<
+    "Phone Call" | "WhatsApp" | "Email"
+  >("WhatsApp");
+  const [projectMessage, setProjectMessage] = useState("");
+  const [consentAccepted, setConsentAccepted] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-function Step({title,children}:{title:string;children:React.ReactNode}) { return <div><p className="eyebrow">Step by step</p><h2 className="mb-8 mt-3 font-display text-4xl">{title}</h2>{children}</div> }
-function Select({label,options}:{label:string;options:string[]}) { return <label className="text-sm font-medium">{label}<select className={`${field} mt-2`}>{options.map(o=><option key={o}>{o}</option>)}</select></label> }
+  const whatsappSummary = `Hello Arun Interiors,\n\nI would like to book a consultation:\n- Name: ${name || "Not entered"}\n- Phone: ${phone || "Not entered"}\n- Location: ${location}\n- Property Type: ${propertyType}\n- Service: ${serviceRequired}\n- Budget Range: ${budgetRange}\n- Preferred Contact: ${preferredContactMethod}\n- Notes: ${projectMessage || "Please schedule a site discussion."}`;
 
-export function Estimator() { const [bhk,setBhk]=useState("2 BHK"); const [tier,setTier]=useState("Standard"); const ranges:Record<string,Record<string,string>>={"1 BHK":{Essential:"Request estimate",Standard:"Request estimate",Premium:"Request estimate",Luxury:"Request estimate"},"2 BHK":{Essential:"Request estimate",Standard:"Request estimate",Premium:"Request estimate",Luxury:"Request estimate"},"3 BHK":{Essential:"Request estimate",Standard:"Request estimate",Premium:"Request estimate",Luxury:"Request estimate"},"Villa":{Essential:"Request estimate",Standard:"Request estimate",Premium:"Request estimate",Luxury:"Request estimate"}}; const selected=ranges[bhk]??{}; const estimate=selected[tier]??"Request estimate"; return <main><PageHero eyebrow="AI Budget Estimator" title="Prepare a project brief for an estimate." text="Choose your property and finish direction before speaking with Arun Interiors."/><section className="section"><div className="mx-auto grid max-w-5xl gap-10 px-5 lg:grid-cols-2"><div><Select label="Property type" options={["Apartment","Villa","Independent house","Office"]}/><div className="mt-6"><Select label="Home size" options={Object.keys(ranges)} /><div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">{Object.keys(ranges).map(x=><Button key={x} variant={bhk===x?"default":"outline"} onClick={()=>setBhk(x)}>{x}</Button>)}</div></div><div className="mt-6"><p className="text-sm font-medium">Finish level</p><div className="mt-3 grid grid-cols-2 gap-2">{Object.keys(selected).map(x=><Button key={x} variant={tier===x?"default":"outline"} onClick={()=>setTier(x)}>{x}</Button>)}</div></div><div className="mt-6"><p className="text-sm font-medium">Include</p><div className="mt-3 grid gap-3 text-sm">{["Kitchen","Wardrobes","Living & dining","Bedrooms","False ceiling & lighting"].map(x=><label key={x} className="flex items-center gap-3"><input type="checkbox" defaultChecked className="size-4 accent-accent"/>{x}</label>)}</div></div></div><div className="self-start bg-foreground p-8 text-background sm:p-10"><p className="eyebrow text-background/50">AI planning result</p><p className="mt-6 font-display text-5xl">{estimate}</p><p className="mt-4 text-sm leading-7 text-background/65">Historical portfolio costs are shown only on documented project pages. A current estimate requires measurements, materials and final scope.</p><Button className="mt-8 bg-background text-foreground hover:bg-background/90">Request a detailed estimate</Button><p className="mt-6 text-xs leading-5 text-background/50">AI-generated concept — for visualization only. Final pricing requires an Arun Interiors consultation.</p></div></div></section></main> }
+  async function handleSubmit(event: FormEvent) {
+    event.preventDefault();
+    if (!name.trim() || !phone.trim()) {
+      setErrorMessage("Please enter your full name and phone number.");
+      return;
+    }
+    if (!consentAccepted) {
+      setErrorMessage("Please confirm consent to be contacted by Arun Interiors.");
+      return;
+    }
+    setSubmitting(true);
+    setErrorMessage(null);
+    try {
+      await submitPublicEnquiry({
+        fullName: name.trim(),
+        phone: phone.trim(),
+        email: email.trim(),
+        projectLocation: location.trim() || "Hyderabad",
+        propertyType,
+        requiredServices: [serviceRequired],
+        approxBudget: budgetRange,
+        preferredContactMethod,
+        message:
+          projectMessage.trim() ||
+          `Consultation request for ${propertyType} (${serviceRequired}) in ${location}.`,
+        consentAccepted: true,
+      });
+      setSubmitted(true);
+    } catch {
+      setErrorMessage(
+        "Could not save online right now. Please use the WhatsApp or Call buttons below to connect immediately.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  }
 
-export function Assistant() { const [text,setText]=useState(""); const [messages,setMessages]=useState<string[]>([]); const send=()=>{if(text.trim()){setMessages([...messages,text]);setText("")}}; return <main className="bg-secondary"><PageHero eyebrow="AI Design Assistant" title="Ask better questions. Plan with more clarity." text="Get an early perspective, then bring the brief to Arun Interiors."/><section className="mx-auto max-w-5xl px-5 py-16"><div className="mb-5 border border-accent bg-background p-4 text-sm font-semibold">AI-generated concept — for visualization only.</div><div className="min-h-[520px] border border-border bg-background"><div className="border-b border-border p-5"><p className="font-display text-2xl">Arun Design Assistant</p><p className="text-xs text-muted-foreground">Concept guidance · Hyderabad context</p></div><div className="space-y-4 p-5"><div className="max-w-xl bg-secondary p-4 text-sm leading-6">Namaste. Tell me about your room, budget or design decision. I can help you prepare for an Arun Interiors consultation.</div>{messages.map((m,i)=><div key={i} className="ml-auto max-w-xl bg-accent p-4 text-sm text-accent-foreground">{m}</div>)}{messages.length>0&&<div className="max-w-xl bg-secondary p-4 text-sm leading-6">Thanks—that’s a useful start. This is AI-generated planning guidance, not a completed project recommendation. What matters most: storage, style, timeline or budget?</div>}</div><div className="mt-8 flex flex-wrap gap-2 px-5">{["Plan a 2 BHK interior","Best kitchen finishes","Plan a commercial interior"].map(x=><Button key={x} size="sm" variant="outline" onClick={()=>setText(x)}>{x}</Button>)}</div><div className="mt-4 flex gap-2 border-t border-border p-4"><input value={text} onChange={e=>setText(e.target.value)} onKeyDown={e=>e.key==="Enter"&&send()} placeholder="Ask about your interior project…" className="min-w-0 flex-1 bg-transparent px-3 text-sm outline-hidden"/><Button size="icon" className="min-h-11 min-w-11" onClick={send} aria-label="Send message"><Send/></Button></div></div></section></main> }
+  return (
+    <main>
+      <PageHero
+        eyebrow="Consultation & Site Visit"
+        title="Book a Consultation with Arun Interiors"
+        description="Submit your project details directly to our Manikonda, Hyderabad studio or send your brief on WhatsApp for a prompt discussion."
+        image="/portfolio/extracted/photo-23.jpg"
+      />
 
-export function Consultation() { const [done,setDone]=useState(false); return <main><PageHero eyebrow="Consultation" title="Tell us what you’re planning." text="A few details help us make the first conversation more useful."/>{done?<section className="section text-center"><Check className="mx-auto size-10 text-accent"/><h2 className="mt-5 font-display text-4xl">Thank you. Your enquiry is prepared.</h2><p className="mt-4 text-muted-foreground">Form delivery will activate when the contact service is connected.</p></section>:<section className="section"><form onSubmit={e=>{e.preventDefault();setDone(true)}} className="mx-auto grid max-w-3xl gap-5 px-5"><SectionTitle eyebrow="Project brief" title="Let’s begin with the essentials."/><div className="mt-4 grid gap-5 md:grid-cols-2"><input required className={field} placeholder="Your name"/><input required className={field} placeholder="Phone number"/><input type="email" className={field} placeholder="Email address"/><Select label="Project type" options={["Apartment","Villa","Independent house","Office","Renovation"]}/></div><textarea className={`${field} min-h-32`} placeholder="Tell us about the property, location, timing and priorities"/><Button type="submit" size="lg">Submit enquiry <ArrowRight/></Button></form></section>}</main> }
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <form
+              onSubmit={handleSubmit}
+              className="rounded-lg border border-border bg-card p-6 sm:p-8"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p className="text-xs font-semibold tracking-[0.2em] text-[#332A24] uppercase">
+                    Direct Studio Booking
+                  </p>
+                  <h2 className="mt-1 font-display text-3xl font-semibold text-foreground">
+                    Share your space & requirements
+                  </h2>
+                </div>
+                <span className="rounded-md bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground">
+                  {siteSettings.experienceYears} Years Experience
+                </span>
+              </div>
 
-export function AdminDashboard() { const tabs=["Overview","Leads","Projects","Services","Testimonials","Bookings","AI requests","Settings"]; return <main className="min-h-screen bg-secondary"><div className="mx-auto flex max-w-[1500px]"><aside className="hidden min-h-screen w-64 shrink-0 bg-foreground p-6 text-background lg:block"><p className="font-display text-xl">THE ARUN</p><p className="mt-1 text-[9px] uppercase tracking-[.3em] text-background/50">Studio admin</p><nav className="mt-12 grid gap-1">{tabs.map((x,i)=><button key={x} className={`w-full px-4 py-3 text-left text-sm ${i===0?"bg-background/10":"text-background/60"}`}>{x}</button>)}</nav></aside><section className="flex-1 p-5 md:p-10"><div className="flex items-end justify-between"><div><p className="eyebrow">Studio operations</p><h1 className="mt-2 font-display text-4xl">Overview</h1></div><Button>New lead</Button></div><div className="mt-8 grid gap-4 md:grid-cols-4">{[["Open leads","—"],["Consultations","—"],["Active projects","—"],["AI requests","—"]].map(([x,n])=><div key={x} className="border border-border bg-background p-5"><p className="text-sm text-muted-foreground">{x}</p><p className="mt-6 font-display text-4xl">{n}</p></div>)}</div><div className="mt-8 border border-border bg-background"><div className="flex items-center justify-between border-b border-border p-5"><h2 className="font-display text-2xl">Lead pipeline</h2><span className="text-xs text-muted-foreground">Awaiting live enquiries</span></div><div className="grid gap-4 p-5 md:grid-cols-4">{["New","Contacted","Consultation","Proposal"].map(x=><div key={x} className="min-h-48 bg-secondary p-4"><p className="text-xs font-semibold uppercase tracking-[.12em]">{x}</p><p className="mt-8 text-sm text-muted-foreground">No leads yet</p></div>)}</div></div></section></div></main> }
+              {submitted ? (
+                <div className="mt-6 rounded-lg border border-primary/30 bg-primary/5 p-6">
+                  <div className="flex items-center gap-3">
+                    <CheckCircle2 className="size-6 text-[#332A24]" />
+                    <h3 className="font-display text-2xl font-semibold text-foreground">
+                      Consultation Request Received
+                    </h3>
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    Thank you, <strong className="text-foreground">{name}</strong>. Your enquiry has
+                    been recorded in our studio system. Our team will reach out to you on{" "}
+                    <strong className="text-foreground">{phone}</strong> via{" "}
+                    {preferredContactMethod}.
+                  </p>
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    <a
+                      href={buildWhatsAppUrl(whatsappSummary, siteSettings.whatsappNumber)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-[#332A24] hover:bg-primary/90"
+                    >
+                      Also Send via WhatsApp
+                      <ArrowRight className="size-4" />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSubmitted(false);
+                        setProjectMessage("");
+                      }}
+                      className="rounded-md border border-border bg-background px-4 py-3 text-sm font-semibold text-foreground hover:border-primary"
+                    >
+                      Submit Another Enquiry
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  {errorMessage && (
+                    <div className="mt-4 rounded-md border border-destructive/40 bg-destructive/10 p-3 text-xs font-medium text-destructive">
+                      {errorMessage}
+                    </div>
+                  )}
+
+                  <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                    <label className="text-sm font-medium text-foreground">
+                      Full Name *
+                      <input
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        required
+                        placeholder="Your full name"
+                        className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm"
+                      />
+                    </label>
+                    <label className="text-sm font-medium text-foreground">
+                      Phone / WhatsApp Number *
+                      <input
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
+                        required
+                        placeholder="+91 98765 43210"
+                        className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm"
+                      />
+                    </label>
+                    <label className="text-sm font-medium text-foreground">
+                      Email Address
+                      <input
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="you@example.com"
+                        className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm"
+                      />
+                    </label>
+                    <label className="text-sm font-medium text-foreground">
+                      Location / Area in Hyderabad *
+                      <input
+                        value={location}
+                        onChange={(e) => setLocation(e.target.value)}
+                        required
+                        placeholder="e.g. Narsingi, Manikonda, Begumbazar, Balapur"
+                        className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm"
+                      />
+                    </label>
+                    <label className="text-sm font-medium text-foreground">
+                      Property Type *
+                      <select
+                        value={propertyType}
+                        onChange={(e) => setPropertyType(e.target.value)}
+                        className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm"
+                      >
+                        <option>2 BHK Flat</option>
+                        <option>3 BHK Flat</option>
+                        <option>Independent 3 BHK Home</option>
+                        <option>Villa</option>
+                        <option>Commercial Showroom / Retail Shop</option>
+                        <option>Office / Interior Renovation</option>
+                      </select>
+                    </label>
+                    <label className="text-sm font-medium text-foreground">
+                      Service Required *
+                      <select
+                        value={serviceRequired}
+                        onChange={(e) => setServiceRequired(e.target.value)}
+                        className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm"
+                      >
+                        {publishedServices.map((s) => (
+                          <option key={s.slug} value={s.title}>
+                            {s.title}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label className="text-sm font-medium text-foreground">
+                      Approximate Budget Range
+                      <select
+                        value={budgetRange}
+                        onChange={(e) => setBudgetRange(e.target.value)}
+                        className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm"
+                      >
+                        <option>₹7–7.5 lakh (2 BHK Flat Range)</option>
+                        <option>₹9–10 lakh (3 BHK Flat Range)</option>
+                        <option>₹10–12 lakh (Independent 3 BHK Range)</option>
+                        <option>₹18–50 lakh (Villa Range)</option>
+                        <option>Custom / Single Room / Commercial</option>
+                      </select>
+                    </label>
+                    <label className="text-sm font-medium text-foreground">
+                      Preferred Contact Method
+                      <select
+                        value={preferredContactMethod}
+                        onChange={(e) =>
+                          setPreferredContactMethod(
+                            e.target.value as "Phone Call" | "WhatsApp" | "Email",
+                          )
+                        }
+                        className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm"
+                      >
+                        <option value="WhatsApp">WhatsApp</option>
+                        <option value="Phone Call">Phone Call</option>
+                        <option value="Email">Email</option>
+                      </select>
+                    </label>
+                  </div>
+
+                  <label className="mt-4 block text-sm font-medium text-foreground">
+                    Project Message / Requirements
+                    <textarea
+                      value={projectMessage}
+                      onChange={(e) => setProjectMessage(e.target.value)}
+                      rows={4}
+                      placeholder="Mention rooms to cover, modular kitchen layout, wardrobes, false ceiling, timeline, or floor plan availability..."
+                      className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm"
+                    />
+                  </label>
+
+                  <label className="mt-4 flex items-start gap-2.5 text-xs text-muted-foreground">
+                    <input
+                      type="checkbox"
+                      checked={consentAccepted}
+                      onChange={(e) => setConsentAccepted(e.target.checked)}
+                      className="mt-0.5"
+                    />
+                    <span>
+                      I agree to be contacted by Arun Interiors via phone, WhatsApp, or email
+                      regarding my interior enquiry.
+                    </span>
+                  </label>
+
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    <button
+                      type="submit"
+                      disabled={submitting}
+                      className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 text-sm font-semibold text-[#332A24] hover:bg-primary/90 disabled:opacity-50"
+                    >
+                      <Calendar className="size-4" />
+                      {submitting ? "Submitting Consultation..." : "Book Consultation Online"}
+                    </button>
+                    <a
+                      href={buildWhatsAppUrl(whatsappSummary, siteSettings.whatsappNumber)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-md border border-border bg-background px-5 py-3 text-sm font-semibold text-foreground hover:border-primary"
+                    >
+                      <MessageSquare className="size-4" />
+                      Send via WhatsApp
+                    </a>
+                  </div>
+                </>
+              )}
+            </form>
+          </div>
+
+          <aside className="space-y-6 lg:col-span-5">
+            <div className="rounded-lg border border-border bg-card p-6">
+              <p className="text-xs font-semibold tracking-[0.2em] text-[#332A24] uppercase">
+                Direct Contact
+              </p>
+              <h3 className="mt-2 font-display text-2xl font-semibold text-foreground">
+                Speak with {siteSettings.brand}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                Prefer an immediate conversation? Call our Manikonda, Hyderabad office directly for
+                residential and commercial execution enquiries.
+              </p>
+              <div className="mt-5 space-y-2.5 text-sm">
+                <a
+                  href={`tel:${siteSettings.phonePrimary.replace(/\s+/g, "")}`}
+                  className="flex items-center justify-between rounded-md border border-border bg-background px-4 py-3 font-semibold text-foreground hover:border-primary"
+                >
+                  <span>Primary: {siteSettings.phonePrimary}</span>
+                  <Phone className="size-4 text-[#332A24]" />
+                </a>
+                <a
+                  href={`tel:${siteSettings.phoneSecondary.replace(/\s+/g, "")}`}
+                  className="flex items-center justify-between rounded-md border border-border bg-background px-4 py-3 font-semibold text-foreground hover:border-primary"
+                >
+                  <span>Secondary: {siteSettings.phoneSecondary}</span>
+                  <Phone className="size-4 text-[#332A24]" />
+                </a>
+                <a
+                  href={`mailto:${siteSettings.email}`}
+                  className="block rounded-md border border-border bg-background px-4 py-3 font-medium text-muted-foreground hover:border-primary hover:text-foreground"
+                >
+                  {siteSettings.email}
+                </a>
+              </div>
+            </div>
+
+            <div className="rounded-lg border border-border bg-card p-6">
+              <h3 className="font-display text-2xl font-semibold text-foreground">
+                Documented Portfolio References
+              </h3>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Mention any project number below if you want similar finishes or carpentry details:
+              </p>
+              <div className="mt-4 space-y-2.5">
+                {publishedProjects.map((p) => (
+                  <Link
+                    key={p.slug}
+                    to="/projects/$slug"
+                    params={{ slug: p.slug }}
+                    className="block rounded-md border border-border bg-background p-3 transition-colors hover:border-primary"
+                  >
+                    <p className="text-xs font-semibold text-[#332A24]">
+                      Project #{p.number} · {p.location}
+                    </p>
+                    <p className="mt-0.5 text-sm font-medium text-foreground">{p.title}</p>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+export function Estimator() {
+  const { siteSettings, services, pricingPackages } = useCMS();
+  const publishedServices = services.filter((s) => s.published);
+  const publishedPackages = pricingPackages.filter((p) => p.published);
+
+  const [selectedServices, setSelectedServices] = useState<string[]>([
+    "Modular Kitchens",
+    "Wardrobes",
+    "False Ceiling",
+  ]);
+  const [spaceType, setSpaceType] = useState("2 BHK flat/apartment interiors");
+  const [location, setLocation] = useState("Hyderabad");
+  const [notes, setNotes] = useState("");
+
+  function toggleService(title: string) {
+    setSelectedServices((current) =>
+      current.includes(title) ? current.filter((item) => item !== title) : [...current, title],
+    );
+  }
+
+  const summary = `Hello Arun Interiors,\n\nI would like a project estimate:\n- Space Type: ${spaceType}\n- Location: ${location}\n- Selected Scope: ${selectedServices.join(", ") || "To be discussed"}\n- Notes: ${notes || "Please share consultation availability."}`;
+
+  return (
+    <main>
+      <PageHero
+        eyebrow="Scope & Budget Planner"
+        title="Plan Your Interior Scope & Indicative Budget"
+        description="Review Arun Interiors' indicative starting ranges for 2 BHK, 3 BHK, independent houses, and villas, then build your custom service checklist."
+        image="/portfolio/extracted/photo-08.jpg"
+      />
+
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        {publishedPackages.length > 0 && (
+          <div className="mb-14">
+            <p className="text-xs font-semibold tracking-[0.2em] text-[#332A24] uppercase">
+              Indicative Starting Budgets
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-semibold text-foreground">
+              Transparent Starting Ranges by Property Type
+            </h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Final pricing depends on site measurements, material selection (laminate, acrylic,
+              profile glass), hardware, and scope.
+            </p>
+            <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+              {publishedPackages.map((pkg) => (
+                <div
+                  key={pkg.id}
+                  className="flex flex-col justify-between rounded-lg border border-border bg-card p-6"
+                >
+                  <div>
+                    <p className="text-xs font-semibold text-[#332A24] uppercase">
+                      Indicative Starting Range
+                    </p>
+                    <h3 className="mt-1 font-display text-2xl font-semibold text-foreground">
+                      {pkg.propertyType}
+                    </h3>
+                    <p className="mt-2 text-xl font-bold text-[#332A24]">{pkg.startingBudget}</p>
+                    <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
+                      {pkg.description}
+                    </p>
+                  </div>
+                  <div className="mt-6 pt-4">
+                    <a
+                      href={buildWhatsAppUrl(
+                        `Hello Arun Interiors, I am interested in the ${pkg.propertyType} package (${pkg.startingBudget}).`,
+                        siteSettings.whatsappNumber,
+                      )}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-primary px-4 py-2.5 text-xs font-semibold text-[#332A24] hover:bg-primary/90"
+                    >
+                      Enquire About Range
+                      <ArrowRight className="size-3.5" />
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div className="grid gap-10 lg:grid-cols-12">
+          <div className="space-y-6 rounded-lg border border-border bg-card p-6 sm:p-8 lg:col-span-7">
+            <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-[#332A24] uppercase">
+              <Calculator className="size-4" /> Custom Scope Builder
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <label className="text-sm font-medium text-foreground">
+                Space Type
+                <select
+                  value={spaceType}
+                  onChange={(e) => setSpaceType(e.target.value)}
+                  className="mt-1.5 w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm"
+                >
+                  <option>2 BHK flat/apartment interiors</option>
+                  <option>3 BHK flat/apartment interiors</option>
+                  <option>Independent 3 BHK home</option>
+                  <option>Villas</option>
+                  <option>Commercial Showroom / Jewellery Shop</option>
+                  <option>Single Room / Kitchen Upgrade</option>
+                </select>
+              </label>
+              <label className="text-sm font-medium text-foreground">
+                Location in Hyderabad
+                <input
+                  value={location}
+                  onChange={(e) => setLocation(e.target.value)}
+                  className="mt-1.5 w-full rounded-md border border-input bg-background px-3 py-2.5 text-sm"
+                />
+              </label>
+            </div>
+
+            <div>
+              <p className="text-sm font-medium text-foreground">
+                Select Services to Include ({selectedServices.length} selected)
+              </p>
+              <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+                {publishedServices.map((service) => {
+                  const active = selectedServices.includes(service.title);
+                  return (
+                    <button
+                      type="button"
+                      key={service.slug}
+                      onClick={() => toggleService(service.title)}
+                      className={`rounded-md border px-3.5 py-2.5 text-left text-xs font-medium transition-colors ${
+                        active
+                          ? "border-primary bg-primary text-[#332A24]"
+                          : "border-border bg-background text-foreground hover:border-primary"
+                      }`}
+                    >
+                      {service.title}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <label className="block text-sm font-medium text-foreground">
+              Additional Site Details
+              <textarea
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                rows={3}
+                placeholder="Dimensions, preferred finishes, timeline, or floor plan notes"
+                className="mt-1.5 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+              />
+            </label>
+          </div>
+
+          <aside className="rounded-lg border border-border bg-card p-6 sm:p-8 lg:col-span-5">
+            <p className="text-xs font-semibold tracking-[0.2em] text-[#332A24] uppercase">
+              Scope Summary
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-semibold text-foreground">
+              Request Itemized Quote
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              Interior budgets depend on site measurements, board/laminate selection, hardware, and
+              scope. Send this checklist to Arun Interiors to schedule a measurement and itemized
+              quote.
+            </p>
+            <div className="mt-6 rounded-md bg-background p-4 text-xs leading-relaxed whitespace-pre-wrap text-muted-foreground">
+              {summary}
+            </div>
+            <div className="mt-6 flex flex-col gap-3">
+              <a
+                href={buildWhatsAppUrl(summary, siteSettings.whatsappNumber)}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-[#332A24] hover:bg-primary/90"
+              >
+                Send Scope via WhatsApp
+                <ArrowRight className="size-4" />
+              </a>
+              <Link
+                to="/book-consultation"
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-background px-5 py-3 text-sm font-semibold text-foreground hover:border-primary"
+              >
+                Book Full Consultation Online
+              </Link>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+export function Visualizer() {
+  const { siteSettings, projects } = useCMS();
+  const publishedProjects = projects.filter((p) => p.published);
+  const [selectedSlug, setSelectedSlug] = useState(
+    publishedProjects[0]?.slug ?? "narsingi-2bhk-modular-interior",
+  );
+  const project =
+    publishedProjects.find((item) => item.slug === selectedSlug) ?? publishedProjects[0];
+
+  if (!project) return null;
+
+  return (
+    <main>
+      <PageHero
+        eyebrow="Portfolio Explorer"
+        title="Explore Real Executed Spaces by Project"
+        description="Compare documented kitchen, bedroom, ceiling, storage, and commercial work from the Arun Interiors Hyderabad portfolio."
+        image={project.coverImage}
+      />
+
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="grid gap-8 lg:grid-cols-12">
+          <div className="space-y-2.5 lg:col-span-4">
+            {publishedProjects.map((item) => (
+              <button
+                type="button"
+                key={item.slug}
+                onClick={() => setSelectedSlug(item.slug)}
+                className={`w-full rounded-md border p-4 text-left transition-colors ${
+                  item.slug === project.slug
+                    ? "border-primary bg-primary text-[#332A24]"
+                    : "border-border bg-card text-foreground hover:border-primary"
+                }`}
+              >
+                <p className="text-xs opacity-80">
+                  Project #{item.number} · {item.location}
+                </p>
+                <p className="mt-1 font-display text-xl font-semibold">{item.title}</p>
+              </button>
+            ))}
+          </div>
+
+          <div className="rounded-lg border border-border bg-card p-6 sm:p-8 lg:col-span-8">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-semibold tracking-[0.2em] text-[#332A24] uppercase">
+                Project #{project.number} · {project.type}
+              </span>
+              <span className="text-xs text-muted-foreground">{project.location}</span>
+            </div>
+            <h2 className="mt-2 font-display text-3xl font-semibold text-foreground">
+              {project.title}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{project.summary}</p>
+            <div className="mt-6 grid gap-2 sm:grid-cols-2">
+              {project.details.map((item) => (
+                <div
+                  key={item}
+                  className="rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground"
+                >
+                  {item}
+                </div>
+              ))}
+            </div>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                to="/projects/$slug"
+                params={{ slug: project.slug }}
+                className="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-[#332A24]"
+              >
+                Open Project Detail
+                <ArrowRight className="size-4" />
+              </Link>
+              <a
+                href={buildWhatsAppUrl(
+                  `Hello Arun Interiors, I want to discuss a space similar to Project #${project.number} (${project.title}).`,
+                  siteSettings.whatsappNumber,
+                )}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-md border border-border bg-background px-4 py-2.5 text-sm font-semibold text-foreground hover:border-primary"
+              >
+                Discuss Similar Work
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+export function Studio() {
+  const { projects, services } = useCMS();
+  const publishedProjects = projects.filter((p) => p.published);
+  const publishedServices = services.filter((s) => s.published);
+
+  return (
+    <main>
+      <PageHero
+        eyebrow="Design & Execution Studio"
+        title="How Arun Interiors Plans and Executes Your Space"
+        description="A practical overview of our software-planned factory modular production and turnkey interior execution across Hyderabad."
+        image="/portfolio/extracted/photo-19.jpg"
+      />
+
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="grid gap-8 lg:grid-cols-2">
+          <div className="rounded-lg border border-border bg-card p-6 sm:p-8">
+            <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-[#332A24] uppercase">
+              <Compass className="size-4" /> Core Capabilities ({publishedServices.length})
+            </div>
+            <h2 className="mt-3 font-display text-3xl font-semibold text-foreground">
+              End-to-End Interior Works
+            </h2>
+            <div className="mt-6 grid gap-2.5 sm:grid-cols-2">
+              {publishedServices.map((service) => (
+                <Link
+                  key={service.slug}
+                  to="/services/$slug"
+                  params={{ slug: service.slug }}
+                  className="rounded-md border border-border bg-background p-3.5 transition-colors hover:border-primary"
+                >
+                  <p className="font-semibold text-foreground">{service.title}</p>
+                  <p className="mt-1 line-clamp-2 text-xs text-muted-foreground">
+                    {service.shortDescription}
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <div className="rounded-lg border border-border bg-card p-6 sm:p-8">
+            <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-[#332A24] uppercase">
+              <Sparkles className="size-4" /> Executed Portfolio ({publishedProjects.length})
+            </div>
+            <h2 className="mt-3 font-display text-3xl font-semibold text-foreground">
+              Documented Hyderabad Sites
+            </h2>
+            <div className="mt-6 space-y-3">
+              {publishedProjects.map((project) => (
+                <Link
+                  key={project.slug}
+                  to="/projects/$slug"
+                  params={{ slug: project.slug }}
+                  className="block rounded-md border border-border bg-background p-4 transition-colors hover:border-primary"
+                >
+                  <p className="text-xs font-semibold text-[#332A24]">
+                    Project #{project.number} · {project.location}
+                  </p>
+                  <p className="mt-1 font-semibold text-foreground">{project.title}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">{project.summary}</p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+export function Assistant() {
+  const { siteSettings, projects, services } = useCMS();
+  const publishedProjects = projects.filter((p) => p.published);
+  const publishedServices = services.filter((s) => s.published);
+
+  return (
+    <main>
+      <PageHero
+        eyebrow="Quick Enquiry Guide"
+        title="Find the Right Arun Interiors Service or Reference"
+        description="Browse direct links to our Hyderabad project references, core services, and studio contact channels."
+        image="/portfolio/extracted/photo-35.jpg"
+      />
+
+      <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="rounded-lg border border-border bg-card p-6 sm:p-8">
+          <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-[#332A24] uppercase">
+            <MessageSquare className="size-4" /> Studio Contact & Quick Links
+          </div>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            <a
+              href={`tel:${siteSettings.phonePrimary.replace(/\s+/g, "")}`}
+              className="rounded-md border border-border bg-background p-4 hover:border-primary"
+            >
+              <p className="text-xs text-muted-foreground">Call Primary</p>
+              <p className="mt-1 font-semibold text-foreground">{siteSettings.phonePrimary}</p>
+            </a>
+            <a
+              href={`tel:${siteSettings.phoneSecondary.replace(/\s+/g, "")}`}
+              className="rounded-md border border-border bg-background p-4 hover:border-primary"
+            >
+              <p className="text-xs text-muted-foreground">Call Secondary</p>
+              <p className="mt-1 font-semibold text-foreground">{siteSettings.phoneSecondary}</p>
+            </a>
+          </div>
+
+          <h2 className="mt-8 font-display text-2xl font-semibold text-foreground">
+            Services ({publishedServices.length})
+          </h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {publishedServices.map((s) => (
+              <Link
+                key={s.slug}
+                to="/services/$slug"
+                params={{ slug: s.slug }}
+                className="rounded-md border border-border bg-background px-3 py-2 text-xs font-semibold text-foreground hover:border-primary"
+              >
+                {s.title}
+              </Link>
+            ))}
+          </div>
+
+          <h2 className="mt-8 font-display text-2xl font-semibold text-foreground">
+            Projects ({publishedProjects.length})
+          </h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {publishedProjects.map((p) => (
+              <Link
+                key={p.slug}
+                to="/projects/$slug"
+                params={{ slug: p.slug }}
+                className="rounded-md border border-border bg-background px-3 py-2 text-xs font-semibold text-foreground hover:border-primary"
+              >
+                Project #{p.number}: {p.location}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}

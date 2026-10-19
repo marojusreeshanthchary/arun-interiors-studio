@@ -61,77 +61,84 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-ivory: #F7F3ED;
+  --color-champagne: #B79A7A;
+  --color-espresso: #332A24;
+  --color-sandstone: #E6D9C8;
+  --color-surface: #FFFFFF;
+  --color-body: #62564C;
+  --color-subtle-border: #D9CDBE;
 }
 
 :root {
   --radius: 0.25rem;
-  --background: oklch(0.985 0.004 80);
-  --foreground: oklch(0.20 0.014 48);
-  --card: oklch(0.995 0.002 80);
-  --card-foreground: oklch(0.20 0.014 48);
-  --popover: oklch(0.995 0.002 80);
-  --popover-foreground: oklch(0.20 0.014 48);
-  --primary: oklch(0.31 0.052 44);
-  --primary-foreground: oklch(0.985 0.004 80);
-  --secondary: oklch(0.945 0.013 72);
-  --secondary-foreground: oklch(0.25 0.025 46);
-  --muted: oklch(0.94 0.009 72);
-  --muted-foreground: oklch(0.47 0.026 48);
-  --accent: oklch(0.52 0.105 39);
-  --accent-foreground: oklch(0.985 0.004 80);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.84 0.022 67);
-  --input: oklch(0.80 0.025 63);
-  --ring: oklch(0.61 0.105 74);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --background: #F7F3ED;
+  --foreground: #332A24;
+  --card: #FFFFFF;
+  --card-foreground: #332A24;
+  --popover: #FFFFFF;
+  --popover-foreground: #332A24;
+  --primary: #B79A7A;
+  --primary-foreground: #332A24;
+  --secondary: #E6D9C8;
+  --secondary-foreground: #332A24;
+  --muted: #E6D9C8;
+  --muted-foreground: #62564C;
+  --accent: #B79A7A;
+  --accent-foreground: #332A24;
+  --destructive: #332A24;
+  --destructive-foreground: #FFFFFF;
+  --border: #D9CDBE;
+  --input: #D9CDBE;
+  --ring: #B79A7A;
+  --chart-1: #B79A7A;
+  --chart-2: #62564C;
+  --chart-3: #332A24;
+  --chart-4: #E6D9C8;
+  --chart-5: #D9CDBE;
+  --sidebar: #332A24;
+  --sidebar-foreground: #F7F3ED;
+  --sidebar-primary: #B79A7A;
+  --sidebar-primary-foreground: #332A24;
+  --sidebar-accent: #E6D9C8;
+  --sidebar-accent-foreground: #332A24;
+  --sidebar-border: #D9CDBE;
+  --sidebar-ring: #B79A7A;
 }
 
 .dark {
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --background: #F7F3ED;
+  --foreground: #332A24;
+  --card: #FFFFFF;
+  --card-foreground: #332A24;
+  --popover: #FFFFFF;
+  --popover-foreground: #332A24;
+  --primary: #B79A7A;
+  --primary-foreground: #332A24;
+  --secondary: #E6D9C8;
+  --secondary-foreground: #332A24;
+  --muted: #E6D9C8;
+  --muted-foreground: #62564C;
+  --accent: #B79A7A;
+  --accent-foreground: #332A24;
+  --destructive: #332A24;
+  --destructive-foreground: #FFFFFF;
+  --border: #D9CDBE;
+  --input: #D9CDBE;
+  --ring: #B79A7A;
+  --chart-1: #B79A7A;
+  --chart-2: #62564C;
+  --chart-3: #332A24;
+  --chart-4: #E6D9C8;
+  --chart-5: #D9CDBE;
+  --sidebar: #332A24;
+  --sidebar-foreground: #F7F3ED;
+  --sidebar-primary: #B79A7A;
+  --sidebar-primary-foreground: #332A24;
+  --sidebar-accent: #E6D9C8;
+  --sidebar-accent-foreground: #332A24;
+  --sidebar-border: #D9CDBE;
+  --sidebar-ring: #B79A7A;
 }
 
 @layer base {
@@ -140,22 +147,61 @@
   }
 
   body {
-    background-color: var(--color-background);
-    color: var(--color-foreground);
+    background-color: #F7F3ED;
+    color: #62564C;
     font-family: var(--font-sans);
     letter-spacing: 0;
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
   }
-  ::selection { background: var(--color-accent); color: var(--color-accent-foreground); }
-  button, a, input, select, textarea { letter-spacing: 0; }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: #332A24;
+  }
+
+  ::selection {
+    background: #B79A7A;
+    color: #332A24;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    letter-spacing: 0;
+  }
 }
 
-@utility section { padding-block: clamp(5rem, 9vw, 8rem); }
-@utility eyebrow { font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .16em; }
+@utility section {
+  padding-block: clamp(5rem, 9vw, 8rem);
+}
+@utility eyebrow {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #332A24;
+}
 @utility prose-copy {
-  & p { margin-top: 1rem; line-height: 1.8; color: var(--color-muted-foreground); }
-  & h2 { margin-top: 2.5rem; font-family: var(--font-display); font-size: 2rem; }
+  & p {
+    margin-top: 1rem;
+    line-height: 1.8;
+    color: #62564C;
+  }
+  & h2 {
+    margin-top: 2.5rem;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    color: #332A24;
+  }
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}

@@ -9,13 +9,16 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
-        destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
+        default:
+          "border border-[#B79A7A] bg-[#B79A7A] text-[#332A24] font-semibold hover:border-[#332A24] hover:bg-[#332A24] hover:text-[#FFFFFF]",
+        destructive:
+          "border border-[#332A24] bg-[#332A24] text-[#FFFFFF] hover:bg-[#62564C]",
         outline:
-          "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground",
-        secondary: "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
+          "border border-[#D9CDBE] bg-[#FFFFFF] text-[#332A24] hover:border-[#B79A7A] hover:bg-[#F7F3ED]",
+        secondary:
+          "border border-[#D9CDBE] bg-[#E6D9C8] text-[#332A24] hover:border-[#B79A7A] hover:bg-[#F7F3ED]",
+        ghost: "text-[#332A24] hover:bg-[#E6D9C8] hover:text-[#332A24]",
+        link: "text-[#332A24] underline decoration-[#B79A7A] underline-offset-4",
       },
       size: {
         default: "h-9 px-4 py-2",

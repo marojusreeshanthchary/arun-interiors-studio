@@ -1,0 +1,6 @@
+{
+  "name": "Arun Interiors",
+  "description": "Interior designing and execution for residential and commercial spaces in Hyderabad.",
+  "permissions": [],
+  "capabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

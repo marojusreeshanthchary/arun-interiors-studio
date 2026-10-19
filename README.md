@@ -1,8 +1,9 @@
-# The Arun Interiors 
+# The Arun Interiors
 
 Implement the requested scope now; use internal planning and do not present another implementation plan for user approval. Build the complete, production-quality, responsive multi-page website for "The Arun Interiors" based in Hyderabad, Telangana, India.
 
 ### User Request & Detailed Specifications:
+
 Build a complete, production-quality, responsive MULTI-PAGE website for a premium interior design company called:
 THE ARUN INTERIORS
 
@@ -13,6 +14,7 @@ BUSINESS:
 The Arun Interiors provides interior design, execution, renovation, furniture and space-planning services across Hyderabad.
 
 IMPORTANT DESIGN PRINCIPLES:
+
 - Do NOT create a generic AI-looking website.
 - Do NOT use random stock photography.
 - Do NOT make the design look like a SaaS dashboard.
@@ -23,9 +25,11 @@ IMPORTANT DESIGN PRINCIPLES:
 - Target audience: Serves new & existing homeowners, apartments, villas, independent houses, budget-conscious to luxury customers, commercial/office clients, builders/developers, renovation projects.
 
 CONTENT RULES:
+
 - Do NOT invent fake phone numbers, email addresses, office addresses, client names, fake testimonials, fake awards, fake statistics, or fake completed project claims. Use clearly marked placeholders (e.g., [PHONE NUMBER TO BE PROVIDED], [EMAIL TO BE PROVIDED], [ADDRESS TO BE PROVIDED]) and realistic placeholders for client content that can easily be updated.
 
 ROUTES / PAGES TO BUILD:
+
 - `/` - Home (Hero with headline "Spaces Designed Around You." & subtitle, Trust/credibility strip, About preview, 10 Services overview cards, Featured projects editorial grid, Interactive Before/After slider, AI Interior Designer preview CTA, Design philosophy, 6-step Process, Testimonials placeholder, Why The Arun Interiors, Hyderabad service areas, FAQ, Strong final CTA, Footer)
 - `/about` - About Us
 - `/services` - All Services Hub
@@ -55,6 +59,7 @@ ROUTES / PAGES TO BUILD:
 - `/admin` - Professional Admin Dashboard (Stats, Leads pipeline CRM, Projects CMS, Services, Testimonials, Bookings, AI Requests, Settings)
 
 NAVIGATION & MOBILE:
+
 - Desktop: Logo, Home, About, Services (dropdown), Projects, AI Studio (dropdown with Designer, Estimator, Assistant), Blog, Contact, CTA "Book Consultation".
 - Mobile: Elegant slide drawer, sticky WhatsApp & Call CTAs, large touch targets, flawless responsive layout.
 - Include proper SEO metadata, structured schema, clean components, and local Hyderabad focus.
