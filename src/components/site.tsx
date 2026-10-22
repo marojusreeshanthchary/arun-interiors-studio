@@ -226,7 +226,10 @@ export function SiteHeader() {
           </div>
         </Link>
 
-        <nav className="m-2 hidden items-center gap-6 border-dotted border-[#D9CDBE] p-2 lg:flex" aria-label="Primary navigation">
+        <nav
+          className="m-2 hidden items-center gap-6 border-dotted border-[#D9CDBE] p-2 lg:flex"
+          aria-label="Primary navigation"
+        >
           {navItems.map((item) => (
             <Link
               key={item.to}
@@ -323,9 +326,7 @@ export function SiteFooter() {
               <p className="text-xs text-[#E6D9C8]">{siteSettings.tagline}</p>
             </div>
           </div>
-          <p className="mt-4 text-sm leading-relaxed text-[#E6D9C8]">
-            {siteSettings.description}
-          </p>
+          <p className="mt-4 text-sm leading-relaxed text-[#E6D9C8]">{siteSettings.description}</p>
           <div className="mt-5 flex flex-wrap items-center gap-2.5">
             <a
               href={siteSettings.instagramUrl}
@@ -362,7 +363,10 @@ export function SiteFooter() {
                 {item.label}
               </Link>
             ))}
-            <Link to="/testimonials" className="text-[#E6D9C8] transition-colors hover:text-[#FFFFFF]">
+            <Link
+              to="/testimonials"
+              className="text-[#E6D9C8] transition-colors hover:text-[#FFFFFF]"
+            >
               Testimonials
             </Link>
             <Link to="/blog" className="text-[#E6D9C8] transition-colors hover:text-[#FFFFFF]">
@@ -506,9 +510,7 @@ export function PageHero({
           <h1 className="mt-3 font-display text-4xl leading-tight font-semibold text-balance text-[#332A24] sm:text-5xl">
             {title}
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#62564C]">
-            {description}
-          </p>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#62564C]">{description}</p>
         </div>
         {image && (
           <div className="lg:col-span-5">
@@ -542,9 +544,7 @@ function SectionTitle({
       <h2 className="mt-2 font-display text-3xl leading-tight font-semibold text-balance text-[#332A24] sm:text-4xl">
         {title}
       </h2>
-      {description && (
-        <p className="mt-3 text-sm leading-relaxed text-[#62564C]">{description}</p>
-      )}
+      {description && <p className="mt-3 text-sm leading-relaxed text-[#62564C]">{description}</p>}
     </div>
   );
 }
@@ -937,9 +937,7 @@ export function HomePage() {
                 <p className="font-display text-3xl font-semibold text-[#332A24]">
                   {siteSettings.experienceYears} Years
                 </p>
-                <p className="mt-0.5 text-xs text-[#62564C]">
-                  Residential & Commercial Execution
-                </p>
+                <p className="mt-0.5 text-xs text-[#62564C]">Residential & Commercial Execution</p>
               </div>
               <div>
                 <p className="font-display text-3xl font-semibold text-[#332A24]">
@@ -951,9 +949,7 @@ export function HomePage() {
                 <p className="font-display text-3xl font-semibold text-[#332A24]">
                   {publishedServices.length} Services
                 </p>
-                <p className="mt-0.5 text-xs text-[#62564C]">
-                  Factory Modular & Turnkey Works
-                </p>
+                <p className="mt-0.5 text-xs text-[#62564C]">Factory Modular & Turnkey Works</p>
               </div>
             </div>
           </div>
@@ -969,15 +965,6 @@ export function HomePage() {
                 alt="High-gloss white acrylic island kitchen by Arun Interiors"
                 className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
-              <div className="flex items-center justify-between p-4">
-                <div>
-                  <p className="text-xs font-semibold text-[#332A24]">Project #04 · Balapur</p>
-                  <p className="text-sm font-medium text-[#62564C]">
-                    High-Gloss White Acrylic Island Kitchen & Full Home Interior
-                  </p>
-                </div>
-                <ArrowRight className="size-4 text-[#332A24] group-hover:text-[#B79A7A]" />
-              </div>
             </Link>
             <Link
               to="/projects/$slug"
@@ -989,10 +976,6 @@ export function HomePage() {
                 alt="Project 03 Vardaman Nivas 2BHK in Begumbazar, Hyderabad"
                 className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
-              <div className="p-3.5">
-                <p className="text-xs font-semibold text-[#332A24]">Project #03 · Begumbazar</p>
-                <p className="text-xs text-[#62564C]">Vardaman Nivas 2BHK Full Interior</p>
-              </div>
             </Link>
             <Link
               to="/projects/$slug"
@@ -1004,10 +987,6 @@ export function HomePage() {
                 alt="Project 07 Raj Guru Gold Jewellery Showroom in Begumbazar"
                 className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
-              <div className="p-3.5">
-                <p className="text-xs font-semibold text-[#332A24]">Project #07 · Begumbazar</p>
-                <p className="text-xs text-[#62564C]">Raj Guru Gold Jewellery Showroom</p>
-              </div>
             </Link>
           </div>
         </div>
@@ -1024,9 +1003,7 @@ export function HomePage() {
             <h2 className="mt-2 font-display text-3xl leading-tight font-semibold text-balance text-[#332A24] sm:text-4xl">
               Luxury & Space-Saving Interiors Designed for Indian Homes and Businesses
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[#62564C]">
-              {siteSettings.aboutStory}
-            </p>
+            <p className="mt-4 text-sm leading-relaxed text-[#62564C]">{siteSettings.aboutStory}</p>
             <div className="mt-5 flex flex-wrap gap-2">
               {philosophy.map((tag) => (
                 <span
@@ -1073,9 +1050,7 @@ export function HomePage() {
               <h3 className="mt-1 font-display text-2xl font-semibold text-[#332A24]">
                 {siteSettings.ceoName}
               </h3>
-              <p className="mt-2 text-xs leading-relaxed text-[#62564C]">
-                {siteSettings.ceoBio}
-              </p>
+              <p className="mt-2 text-xs leading-relaxed text-[#62564C]">{siteSettings.ceoBio}</p>
             </div>
             <div className="rounded-lg border border-[#D9CDBE] bg-[#FFFFFF] p-5">
               <Layers className="size-5 text-[#B79A7A]" />
@@ -1173,9 +1148,7 @@ export function HomePage() {
                   <h3 className="mt-3 font-display text-2xl font-semibold text-[#332A24]">
                     {point.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#62564C]">
-                    {point.description}
-                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-[#62564C]">{point.description}</p>
                 </div>
               ))}
             </div>
@@ -1189,16 +1162,17 @@ export function HomePage() {
             />
             <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {factoryModularAdvantages.map((item) => (
-                <div key={item.step} className="rounded-lg border border-[#D9CDBE] bg-[#FFFFFF] p-6">
+                <div
+                  key={item.step}
+                  className="rounded-lg border border-[#D9CDBE] bg-[#FFFFFF] p-6"
+                >
                   <span className="inline-block rounded-xs bg-[#E6D9C8] px-2 py-0.5 font-mono text-xs font-bold tracking-widest text-[#332A24] uppercase">
                     Step {item.step} · {item.stage}
                   </span>
                   <h3 className="mt-2 font-display text-xl font-semibold text-[#332A24]">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-[#62564C]">
-                    {item.description}
-                  </p>
+                  <p className="mt-2 text-xs leading-relaxed text-[#62564C]">{item.description}</p>
                 </div>
               ))}
             </div>
@@ -1229,9 +1203,7 @@ export function HomePage() {
                       {pkg.propertyType}
                     </h3>
                     <p className="mt-2 text-xl font-bold text-[#332A24]">{pkg.startingBudget}</p>
-                    <p className="mt-3 text-xs leading-relaxed text-[#62564C]">
-                      {pkg.description}
-                    </p>
+                    <p className="mt-3 text-xs leading-relaxed text-[#62564C]">{pkg.description}</p>
                   </div>
                   <Link
                     to="/book-consultation"
@@ -1449,9 +1421,7 @@ export function AboutPage() {
                 <h3 className="mt-1 font-display text-2xl font-semibold text-[#332A24]">
                   {siteSettings.ceoName}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#62564C]">
-                  {siteSettings.ceoBio}
-                </p>
+                <p className="mt-2 text-xs leading-relaxed text-[#62564C]">{siteSettings.ceoBio}</p>
               </div>
             </div>
 
@@ -1480,9 +1450,7 @@ export function AboutPage() {
               </div>
               <div className="flex justify-between gap-4 border-b border-[#D9CDBE] pb-2">
                 <dt className="text-[#62564C]">Experience</dt>
-                <dd className="font-medium text-[#332A24]">
-                  {siteSettings.experienceYears} Years
-                </dd>
+                <dd className="font-medium text-[#332A24]">{siteSettings.experienceYears} Years</dd>
               </div>
               <div className="flex justify-between gap-4 border-b border-[#D9CDBE] pb-2">
                 <dt className="text-[#62564C]">Documented Projects</dt>
@@ -1616,9 +1584,7 @@ export function ServiceDetail({ slug }: { slug: string }) {
             <h2 className="font-display text-3xl font-semibold text-[#332A24]">
               Service Overview & Execution Standards
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[#62564C]">
-              {service.fullDescription}
-            </p>
+            <p className="mt-4 text-sm leading-relaxed text-[#62564C]">{service.fullDescription}</p>
 
             {displayPhotos.length > 0 && (
               <div className="mt-10">
@@ -1889,7 +1855,10 @@ export function ProjectDetail({ slug }: { slug: string }) {
             <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
               <div>
                 <p className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-[#332A24] uppercase">
-                  <span className="inline-block h-2 w-2 rounded-xs bg-[#B79A7A]" aria-hidden="true" />
+                  <span
+                    className="inline-block h-2 w-2 rounded-xs bg-[#B79A7A]"
+                    aria-hidden="true"
+                  />
                   Project #{project.number} Photography
                 </p>
                 <h2 className="mt-2 font-display text-3xl font-semibold text-[#332A24]">
@@ -1925,9 +1894,7 @@ export function ProjectDetail({ slug }: { slug: string }) {
                       Project #{photo.projectNumber} · {photo.category} · {photo.location}
                     </p>
                     <p className="mt-1 text-sm font-medium text-[#332A24]">{photo.title}</p>
-                    <p className="mt-1 line-clamp-2 text-xs text-[#62564C]">
-                      {photo.caption}
-                    </p>
+                    <p className="mt-1 line-clamp-2 text-xs text-[#62564C]">{photo.caption}</p>
                   </div>
                 </button>
               ))}
