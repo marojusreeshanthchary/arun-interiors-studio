@@ -24,7 +24,9 @@ import {
   ZoomOut,
 } from "lucide-react";
 import arunLogo from "@/assets/arun/arun-interiors-logo.svg";
+import { BrandPartners } from "@/components/brand-partners-section";
 import { BrandVideoSection } from "@/components/brand-video-section";
+import { EsteemedClientsSection } from "@/components/esteemed-clients-section";
 import { HeroCarousel } from "@/components/hero-carousel";
 import { useCMS } from "@/lib/cms-store";
 import {
@@ -1027,6 +1029,9 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* Animated Brand Partners Section */}
+      <BrandPartners />
+
       {/* Featured Portfolio Projects */}
       <section className="py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -1214,6 +1219,9 @@ export function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Animated Client & Industry References Section */}
+      <EsteemedClientsSection />
     </main>
   );
 }

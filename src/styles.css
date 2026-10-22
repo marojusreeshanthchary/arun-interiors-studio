@@ -205,3 +205,73 @@
 html {
   scroll-behavior: smooth;
 }
+
+@keyframes arun-clients-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes arun-brands-marquee-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes arun-brands-marquee-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.arun-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: arun-clients-marquee 38s linear infinite;
+  will-change: transform;
+}
+
+.arun-brands-track-ltr {
+  display: flex;
+  width: max-content;
+  animation: arun-brands-marquee-ltr 44s linear infinite;
+  will-change: transform;
+}
+
+.arun-brands-track-rtl {
+  display: flex;
+  width: max-content;
+  animation: arun-brands-marquee-rtl 36s linear infinite;
+  will-change: transform;
+}
+
+.arun-marquee-container:hover .arun-marquee-track,
+.arun-marquee-container:focus-within .arun-marquee-track,
+.arun-marquee-container[data-paused="true"] .arun-marquee-track,
+.arun-brands-row:hover .arun-brands-track-ltr,
+.arun-brands-row:focus-within .arun-brands-track-ltr,
+.arun-brands-row[data-paused="true"] .arun-brands-track-ltr,
+.arun-brands-row:hover .arun-brands-track-rtl,
+.arun-brands-row:focus-within .arun-brands-track-rtl,
+.arun-brands-row[data-paused="true"] .arun-brands-track-rtl {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arun-marquee-track,
+  .arun-brands-track-ltr,
+  .arun-brands-track-rtl {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
