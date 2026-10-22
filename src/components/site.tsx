@@ -18,13 +18,14 @@ import {
   Phone,
   Search,
   ShieldCheck,
-  Sparkles,
   Wrench,
   X,
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
 import arunLogo from "@/assets/arun/arun-interiors-logo.svg";
+import { BrandVideoSection } from "@/components/brand-video-section";
+import { HeroCarousel } from "@/components/hero-carousel";
 import { useCMS } from "@/lib/cms-store";
 import {
   blogPosts,
@@ -44,10 +45,7 @@ const navItems = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },
   { to: "/services", label: "Services" },
-  { to: "/projects", label: "Projects" },
   { to: "/gallery", label: "Gallery" },
-  { to: "/budget-estimator", label: "Pricing & Scope" },
-  { to: "/faq", label: "FAQ" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
@@ -363,6 +361,18 @@ export function SiteFooter() {
                 {item.label}
               </Link>
             ))}
+            <Link to="/projects" className="text-[#E6D9C8] transition-colors hover:text-[#FFFFFF]">
+              Projects
+            </Link>
+            <Link
+              to="/budget-estimator"
+              className="text-[#E6D9C8] transition-colors hover:text-[#FFFFFF]"
+            >
+              Pricing & Scope
+            </Link>
+            <Link to="/faq" className="text-[#E6D9C8] transition-colors hover:text-[#FFFFFF]">
+              FAQ
+            </Link>
             <Link
               to="/testimonials"
               className="text-[#E6D9C8] transition-colors hover:text-[#FFFFFF]"
@@ -591,12 +601,7 @@ function GalleryPreview({ photos }: { photos: PortfolioPhoto[] }) {
                 </span>
               </div>
               <div className="p-4">
-                <p className="text-xs text-[#62564C]">
-                  Project #{photo.projectNumber} · {photo.category} · {photo.location}
-                </p>
-                <p className="mt-1 line-clamp-1 text-sm font-medium text-[#332A24]">
-                  {photo.title}
-                </p>
+                <p className="line-clamp-1 text-sm font-medium text-[#332A24]">{photo.title}</p>
               </div>
             </button>
           ))}
@@ -632,6 +637,20 @@ export function LeadEnquirySection({ compact = false }: { compact?: boolean }) {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const requestedService = params.get("service");
+    if (requestedService) {
+      setServiceRequired(requestedService);
+      setProjectMessage((prev) =>
+        prev
+          ? prev
+          : `I would like to discuss ${requestedService.toLowerCase()} design, layout planning, and an estimate for my property in Hyderabad.`,
+      );
+    }
+  }, []);
 
   const whatsappText = `Hello Arun Interiors,\n\nNew Project Enquiry:\n- Name: ${fullName || "Client"}\n- Phone: ${phone}\n- Location: ${location}\n- Property Type: ${propertyType}\n- Service Required: ${serviceRequired}\n- Budget Range: ${budgetRange}\n- Preferred Contact: ${preferredContactMethod}\n- Details: ${projectMessage || "Please contact me for a site discussion."}`;
 
@@ -890,107 +909,14 @@ export function HomePage() {
 
   return (
     <main className="bg-[#F7F3ED]">
-      <section className="relative overflow-hidden border-b border-[#D9CDBE] bg-[#E6D9C8]">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:px-8 lg:py-22">
-          <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-md border border-[#B79A7A] bg-[#FFFFFF] px-3 py-1 text-xs font-semibold tracking-wider text-[#332A24] uppercase">
-              <Sparkles className="size-3.5 text-[#B79A7A]" />
-              {siteSettings.experienceYears} Years Interior Execution Experience · Hyderabad
-            </div>
-            <h1 className="mt-4 font-display text-4xl leading-[1.08] font-semibold text-balance text-[#332A24] sm:text-6xl">
-              {siteSettings.heroTitle}
-            </h1>
-            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#62564C]">
-              {siteSettings.heroSubtitle}
-            </p>
+      <HeroCarousel
+        siteSettings={siteSettings}
+        publishedProjectsCount={publishedProjects.length}
+        publishedServicesCount={publishedServices.length}
+      />
 
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Link
-                to="/book-consultation"
-                className="inline-flex items-center gap-2 rounded-md border border-[#B79A7A] bg-[#B79A7A] px-6 py-3.5 text-sm font-semibold text-[#332A24] transition-colors hover:border-[#332A24] hover:bg-[#332A24] hover:text-[#FFFFFF]"
-              >
-                Book Free Consultation
-                <ArrowRight className="size-4" />
-              </Link>
-              <a
-                href={buildWhatsAppUrl(
-                  "Hello Arun Interiors, I would like a consultation and estimate for my interior project in Hyderabad.",
-                  siteSettings.whatsappNumber,
-                )}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-md border border-[#D9CDBE] bg-[#FFFFFF] px-5 py-3.5 text-sm font-semibold text-[#332A24] transition-colors hover:border-[#B79A7A] hover:bg-[#F7F3ED]"
-              >
-                <MessageSquare className="size-4 text-[#B79A7A]" />
-                Chat on WhatsApp
-              </a>
-              <Link
-                to="/projects"
-                className="inline-flex items-center gap-2 rounded-md border border-[#D9CDBE] bg-[#FFFFFF] px-5 py-3.5 text-sm font-semibold text-[#332A24] transition-colors hover:border-[#B79A7A] hover:bg-[#F7F3ED]"
-              >
-                Explore {publishedProjects.length} Projects
-              </Link>
-            </div>
-
-            <div className="mt-8 grid grid-cols-3 gap-4 border-t border-[#D9CDBE] pt-6">
-              <div>
-                <p className="font-display text-3xl font-semibold text-[#332A24]">
-                  {siteSettings.experienceYears} Years
-                </p>
-                <p className="mt-0.5 text-xs text-[#62564C]">Residential & Commercial Execution</p>
-              </div>
-              <div>
-                <p className="font-display text-3xl font-semibold text-[#332A24]">
-                  {publishedProjects.length} Projects
-                </p>
-                <p className="mt-0.5 text-xs text-[#62564C]">Documented Across Hyderabad</p>
-              </div>
-              <div>
-                <p className="font-display text-3xl font-semibold text-[#332A24]">
-                  {publishedServices.length} Services
-                </p>
-                <p className="mt-0.5 text-xs text-[#62564C]">Factory Modular & Turnkey Works</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-6">
-            <Link
-              to="/projects/$slug"
-              params={{ slug: "balapur-independent-house-acrylic-interior" }}
-              className="group overflow-hidden rounded-lg border border-[#D9CDBE] bg-[#FFFFFF] transition-colors hover:border-[#B79A7A] sm:col-span-2"
-            >
-              <img
-                src={siteSettings.heroImage || "/portfolio/extracted/photo-18.jpg"}
-                alt="High-gloss white acrylic island kitchen by Arun Interiors"
-                className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-            </Link>
-            <Link
-              to="/projects/$slug"
-              params={{ slug: "begumbazar-2bhk-full-interior" }}
-              className="group overflow-hidden rounded-lg border border-[#D9CDBE] bg-[#FFFFFF] transition-colors hover:border-[#B79A7A]"
-            >
-              <img
-                src="/portfolio/extracted/photo-09.jpg"
-                alt="Project 03 Vardaman Nivas 2BHK in Begumbazar, Hyderabad"
-                className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-            </Link>
-            <Link
-              to="/projects/$slug"
-              params={{ slug: "raj-guru-gold-jewellery-shop" }}
-              className="group overflow-hidden rounded-lg border border-[#D9CDBE] bg-[#FFFFFF] transition-colors hover:border-[#B79A7A]"
-            >
-              <img
-                src="/portfolio/extracted/photo-38.jpg"
-                alt="Project 07 Raj Guru Gold Jewellery Showroom in Begumbazar"
-                className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* Brand Experience Video Section */}
+      <BrandVideoSection />
 
       {/* About Studio & Leadership Highlight */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
